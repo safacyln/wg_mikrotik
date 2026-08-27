@@ -57,7 +57,8 @@ export function WireGuardView() {
     setError('')
 
     const settings: ServerSettings = {
-      endpoint: endpoint.trim(),
+      // MikroTik endpoint-address bir CIDR eki kabul etmez (ör. .../32 yazılırsa hata verir).
+      endpoint: endpoint.trim().replace(/\/\d{1,2}$/, ''),
       listenPort,
       serverInterfaceName: serverInterfaceName.trim() || 'wireguard1',
       serverAddress,

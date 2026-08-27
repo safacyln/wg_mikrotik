@@ -70,7 +70,7 @@ export function mikrotikClientConfig(
   )
   lines.push('')
   lines.push('/ip address')
-  lines.push(`add address=${client.address}/32 interface=${clientInterfaceName}`)
+  lines.push(`add address=${client.address}/${settings.serverCidr} interface=${clientInterfaceName}`)
   lines.push('')
   lines.push('/interface wireguard peers')
   const psk = settings.usePresharedKey
@@ -79,12 +79,14 @@ export function mikrotikClientConfig(
   lines.push(
     `add interface=${clientInterfaceName} public-key="${keys.serverPublicKey}" endpoint-address=${settings.endpoint} endpoint-port=${settings.listenPort} allowed-address=${settings.allowedIPs}${psk} persistent-keepalive=${settings.persistentKeepalive}s comment="${settings.serverInterfaceName}"`,
   )
-  lines.push('')
-  lines.push('/ip route')
-  if (settings.allowedIPs === '0.0.0.0/0') {
-    lines.push(`add dst-address=0.0.0.0/0 gateway=${clientInterfaceName}`)
-  } else {
-    for (const net of settings.allowedIPs.split(',').map((n) => n.trim())) {
+  const specificRoutes = settings.allowedIPs
+    .split(',')
+    .map((n) => n.trim())
+    .filter((net) => net && net !== '0.0.0.0/0')
+  if (specificRoutes.length > 0) {
+    lines.push('')
+    lines.push('/ip route')
+    for (const net of specificRoutes) {
       lines.push(`add dst-address=${net} gateway=${clientInterfaceName}`)
     }
   }
