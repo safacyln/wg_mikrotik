@@ -1,3 +1,4 @@
+import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
 import { RackCardHeader } from '../components/RackCardHeader'
@@ -19,6 +20,7 @@ export function CgnatView() {
   const [result, setResult] = useState<CgnatPlan | null>(null)
 
   function handlePlan() {
+    track('tool_use', { tool: 'cgnat' })
     const outcome = planCgnat({
       publicCidr: publicCidr.trim(),
       privateCidr: privateCidr.trim(),

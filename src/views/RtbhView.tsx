@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { track } from '../lib/track'
 import { Field, inputClass } from '../components/Field'
 import { InfoBanner } from '../components/InfoBanner'
 import { IconCopyButton } from '../components/IconCopyButton'
@@ -8,6 +9,14 @@ import { RTBH_DATA, filterRtbhData } from '../lib/rtbh'
 export function RtbhView() {
   const [search, setSearch] = useState('')
   const filtered = useMemo(() => filterRtbhData(RTBH_DATA, search), [search])
+
+  // Yazmayı bitirdikten 1,5 sn sonra tek olay gönder
+  useEffect(() => {
+    const q = search.trim()
+    if (q.length < 2) return
+    const t = setTimeout(() => track('tool_use', { tool: 'rtbh', search_term: q.slice(0, 40) }), 1500)
+    return () => clearTimeout(t)
+  }, [search])
 
   return (
     <>

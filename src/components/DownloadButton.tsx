@@ -1,3 +1,5 @@
+import { track } from '../lib/track'
+
 export function DownloadButton({
   text,
   filename,
@@ -6,6 +8,7 @@ export function DownloadButton({
   filename: string
 }) {
   function handleDownload() {
+    track('download_config', { file_name: filename })
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

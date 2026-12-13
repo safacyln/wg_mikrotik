@@ -1,3 +1,4 @@
+import { track } from '../lib/track'
 import { useState } from 'react'
 
 export function IconCopyButton({ text }: { text: string }) {
@@ -5,6 +6,7 @@ export function IconCopyButton({ text }: { text: string }) {
 
   async function handleCopy() {
     await navigator.clipboard.writeText(text)
+    track('copy_output')
     setCopied(true)
     setTimeout(() => setCopied(false), 1400)
   }

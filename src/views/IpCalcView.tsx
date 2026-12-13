@@ -1,3 +1,4 @@
+import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
 import { RackCardHeader } from '../components/RackCardHeader'
@@ -22,6 +23,7 @@ export function IpCalcView() {
   const [split, setSplit] = useState<{ prefix: number; rows: SplitRow[] } | null>(null)
 
   function handleCalculate() {
+    track('tool_use', { tool: 'ipcalc' })
     const prefix = prefixFromMask(mask)
     const result = host.trim() && prefix !== null ? subnetInfo(host, prefix) : null
 

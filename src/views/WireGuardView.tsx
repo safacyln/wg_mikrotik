@@ -1,3 +1,4 @@
+import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
 import { RackCardHeader } from '../components/RackCardHeader'
@@ -42,6 +43,7 @@ export function WireGuardView() {
   const [activeClientIndex, setActiveClientIndex] = useState(0)
 
   function handleGenerate() {
+    track('tool_use', { tool: 'wireguard' })
     if (!endpoint.trim()) {
       setError('Server endpoint (public IP veya hostname) zorunludur.')
       return
