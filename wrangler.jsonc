@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Sadece statik dosya servis eden Worker (kod yok). Bu dosya olmazsa
+  // `wrangler deploy` otomatik yapılandırmaya girip build'i bozar.
+  "name": "tools-logisafe",
+  "compatibility_date": "2026-12-08",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    // SPA fallback kapalı: bilinmeyen URL -> dist/404.html (HTTP 404)
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
