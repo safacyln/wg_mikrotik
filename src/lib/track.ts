@@ -21,6 +21,7 @@ export function trackOutboundCtas() {
     track('cta_click', {
       link_url: href,
       link_text: (a.textContent || '').trim().slice(0, 80),
+      placement: a.dataset.cta || 'other',
     })
   })
 }

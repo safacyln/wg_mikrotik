@@ -1,3 +1,4 @@
+import { ResultCta } from '../components/ResultCta'
 import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
@@ -312,6 +313,17 @@ export function WireGuardView() {
             </div>
           )}
         </>
+      )}
+
+      {result && (
+        <ResultCta
+          tool="wireguard"
+          eyebrow="MikroTik Destek"
+          title="Kurulumu sizin için yapalım"
+          text="Config hazır; firewall kuralları, routing, NAT ve client dağıtımıyla birlikte WireGuard'ı uçtan uca LogiSafe teknik ekibi kursun. Uzaktan ve aynı iş günü dönüş."
+          href="https://logisafe.net.tr/hizmetlerimiz/mikrotik-destek/"
+          label="MikroTik destek alın"
+        />
       )}
 
       <CrossStrip />

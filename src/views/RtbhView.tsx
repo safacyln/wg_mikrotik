@@ -1,3 +1,4 @@
+import { ResultCta } from '../components/ResultCta'
 import { useEffect, useMemo, useState } from 'react'
 import { track } from '../lib/track'
 import { Field, inputClass } from '../components/Field'
@@ -113,6 +114,16 @@ export function RtbhView() {
           </div>
         </div>
       </div>
+
+      <ResultCta
+        tool="rtbh"
+        eyebrow="DDoS Koruma"
+        title="Blackhole'u elle değil otomatik yapın"
+        text="FastNetMon tabanlı LogiSafe DDoS çözümü saldırıyı saniyeler içinde tespit eder, doğru community ile RTBH anonsunu kendisi yapar ve saldırı bitince geri çeker."
+        href="https://logisafe.net.tr/cozumlerimiz/ddos-koruma/"
+        label="DDoS korumayı inceleyin"
+        secondary={{ href: 'https://logisafe.net.tr/urunler/fastnetmon-advanced/', label: 'FastNetMon Advanced' }}
+      />
 
       <CrossStrip />
     </>

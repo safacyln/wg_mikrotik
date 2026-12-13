@@ -1,3 +1,4 @@
+import { ResultCta } from '../components/ResultCta'
 import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
@@ -197,6 +198,17 @@ export function IpCalcView() {
             </table>
           </div>
         </div>
+      )}
+
+      {info && (
+        <ResultCta
+          tool="ipcalc"
+          eyebrow="IP Planlama"
+          title="IP planınızı LogiSafe teknik ekibiyle yapın"
+          text="Yanlış subnet ve adres planı, büyüdükçe kesinti, yeniden numaralandırma ve iş gücü kaybı olarak geri döner. Kurumsal ve ISP ağlarında IP/VLAN planlamasını baştan doğru kuralım."
+          href="https://logisafe.net.tr/hizmetlerimiz/danismanlik/isp-planning/"
+          label="Ağ planlama desteği"
+        />
       )}
 
       <CrossStrip />

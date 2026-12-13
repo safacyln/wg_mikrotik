@@ -1,3 +1,4 @@
+import { ResultCta } from '../components/ResultCta'
 import { track } from '../lib/track'
 import { useState } from 'react'
 import { Field, inputClass } from '../components/Field'
@@ -168,6 +169,18 @@ export function CgnatView() {
             filename="cgnat-radius-export.txt"
           />
         </>
+      )}
+
+      {result && (
+        <ResultCta
+          tool="cgnat"
+          eyebrow="5651 Uyumluluk"
+          title="CGNAT kurdunuz, peki 5651 yükümlülükleri?"
+          text="CGNAT arkasındaki aboneler için BTK/USOM engelleme kararlarını LogiFeeds ile otomatik uygulayın. Trafik kayıtlarının saklanması için 5651 loglama çözümümüze de göz atın."
+          href="https://logisafe.net.tr/urunler/logifeeds/"
+          label="LogiFeeds'i inceleyin"
+          secondary={{ href: 'https://logisafe.net.tr/cozumlerimiz/5651-loglama/', label: '5651 loglama çözümü' }}
+        />
       )}
 
       <CrossStrip />
