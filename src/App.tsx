@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { HomeView } from './views/HomeView'
 import { WireGuardView } from './views/WireGuardView'
 import { IpCalcView } from './views/IpCalcView'
 import { CgnatView } from './views/CgnatView'
 import { RtbhView } from './views/RtbhView'
-
-type View = 'wg' | 'ipcalc' | 'cgnat' | 'rtbh'
-
-const pageTitles: Record<View, string> = {
-  wg: 'WireGuard Config Generator (MikroTik) - LogiSafe Araçları',
-  ipcalc: 'IP Adresi ve Subnet Hesaplayıcı - LogiSafe Araçları',
-  cgnat: 'CGNAT Kapasite Hesaplayıcı ve Netmap Üretici - LogiSafe Araçları',
-  rtbh: 'BGP RTBH Community Cheat Sheet (Türkiye) - LogiSafe Araçları',
-}
+import { NavLink } from './components/NavLink'
+import { ToolGuide } from './components/ToolGuide'
+import { routeById, type View } from './routes'
+import { useCurrentView } from './lib/nav'
 
 const navItems: { id: View; label: string; icon: React.ReactNode }[] = [
+  {
+    id: 'home',
+    label: 'Tüm Araçlar',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4 flex-none opacity-85">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    ),
+  },
   {
     id: 'wg',
     label: 'WireGuard Generator',
@@ -61,17 +66,20 @@ const navItems: { id: View; label: string; icon: React.ReactNode }[] = [
   },
 ]
 
-export default function App() {
-  const [view, setView] = useState<View>('wg')
+export default function App({ initialView = 'home' }: { initialView?: View }) {
+  const view = useCurrentView(initialView)
+  const route = routeById(view)
 
   useEffect(() => {
-    document.title = pageTitles[view]
-  }, [view])
+    document.title = route.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', route.description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://tools.logisafe.net.tr' + route.path)
+  }, [route])
 
   return (
     <div className="mx-auto grid min-h-screen max-w-[1240px] grid-cols-1 md:grid-cols-[240px_1fr]">
       <aside className="rack-rail relative border-b border-border-soft px-5 py-5 md:border-b-0 md:border-r md:px-0 md:py-7">
-        <div className="flex items-center gap-2.5 px-0 pb-3.5 md:px-6 md:pb-[22px]">
+        <NavLink to={routeById('home')} className="flex items-center gap-2.5 px-0 pb-3.5 md:px-6 md:pb-[22px]">
           <div className="brand-mark" />
           <div>
             <div className="text-[14.5px] font-semibold tracking-tight text-text">LogiSafe</div>
@@ -79,7 +87,7 @@ export default function App() {
               ÜCRETSİZ ARAÇLAR
             </span>
           </div>
-        </div>
+        </NavLink>
 
         <div className="hidden font-mono text-[11px] tracking-wide text-text-dim md:block md:px-6 md:pb-[18px]">
           [<span className="text-amber">admin</span>@logisafe] &gt; /tools/
@@ -90,9 +98,9 @@ export default function App() {
           {navItems.map((item) => {
             const active = view === item.id
             return (
-              <button
+              <NavLink
                 key={item.id}
-                onClick={() => setView(item.id)}
+                to={routeById(item.id)}
                 className={`relative flex items-center gap-[11px] whitespace-nowrap rounded-[3px] border px-3 py-[11px] text-left text-[13.5px] font-medium transition md:whitespace-normal ${
                   active
                     ? 'border-border bg-surface-raised text-text before:absolute before:top-1/2 before:-left-[13px] before:hidden before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-amber md:before:block'
@@ -106,17 +114,19 @@ export default function App() {
                     active ? 'bg-teal shadow-[0_0_6px_#56e6c9]' : 'bg-text-dim'
                   }`}
                 />
-              </button>
+              </NavLink>
             )
           })}
         </nav>
       </aside>
 
       <main className="min-w-0 px-5 py-8 md:px-11 md:py-10">
+        {view === 'home' && <HomeView />}
         {view === 'wg' && <WireGuardView />}
         {view === 'ipcalc' && <IpCalcView />}
         {view === 'cgnat' && <CgnatView />}
         {view === 'rtbh' && <RtbhView />}
+        <ToolGuide route={route} />
       </main>
     </div>
   )

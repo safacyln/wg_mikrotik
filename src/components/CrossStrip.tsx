@@ -38,7 +38,7 @@ export function CrossStrip() {
   return (
     <div className="mt-11 border-t border-border-soft pt-[26px]">
       <div className="mb-3.5 font-mono text-[10.5px] tracking-wide text-text-dim uppercase">
-        LogiSafe Ürünleri
+        <span lang="en">LogiSafe</span> Ürünleri
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
         {products.map((p) => (

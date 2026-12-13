@@ -1,32 +1,14 @@
-# React + TypeScript + Vite
+# tools.logisafe.net.tr
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+LogiSafe ücretsiz network araçları (React + Vite + Tailwind), Cloudflare Pages üzerinde.
 
-Currently, two official plugins are available:
+## Yapı
+- Her aracın kendi URL'i var; tanımlar `src/routes.ts` içinde (başlık, açıklama, rehber metni, SSS).
+- `npm run build` → client build + SSR build + `scripts/prerender.mjs`:
+  her route için statik `dist/<path>/index.html` (meta, canonical, OG, JSON-LD dahil),
+  `sitemap.xml` ve `404.html` üretir. Tarayıcıda React hydrate eder.
+- Yeni araç eklemek: `src/views/` altına view, `src/routes.ts`'e route, `App.tsx`'e nav ikonu ve render satırı.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Cloudflare Pages
+- Build command: `npm run build`
+- Output directory: `dist`

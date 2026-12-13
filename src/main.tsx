@@ -1,10 +1,16 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { routeByPath } from './routes'
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!
+const initialView = routeByPath(window.location.pathname)?.id ?? 'home'
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialView={initialView} />
+  </StrictMode>
 )
+
+if (container.firstElementChild) hydrateRoot(container, app)
+else createRoot(container).render(app)
