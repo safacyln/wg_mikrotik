@@ -47,6 +47,8 @@ export function ToolGuide({ route }: { route: RouteDef }) {
       )}
 
       <div className="mb-2">
+        {route.id !== 'home' && (
+          <>
         <h2 className="mb-3 text-[19px] font-semibold tracking-tight text-text">
           Diğer ücretsiz araçlar
         </h2>
@@ -63,6 +65,8 @@ export function ToolGuide({ route }: { route: RouteDef }) {
             </li>
           ))}
         </ul>
+          </>
+        )}
         <p className="mt-5 text-[13.5px]">
           Kurulum ya da proje desteği mi gerekiyor?{' '}
           <a
